@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Character check</title>
+    <style>
+      body { margin: 0; font: 17px/1.5 system-ui, sans-serif; background: #f5f5f5; color: #1a1a1a; }
+      main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px; align-items: end; max-width: 980px; margin: 5vh auto; padding: 48px 48px 0; background: #fff; }
+      h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 16px; }
+      .copy { align-self: center; padding-bottom: 48px; }
+      #character { width: min(100%, 440px); justify-self: end; }
+      /* a character that faces picture-right stands to the left of the text, so it still faces it */
+      main.faces-right { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+      main.faces-right #character { order: -1; justify-self: start; }
+      #draft { position: fixed; left: 12px; bottom: 12px; padding: 4px 10px; font-size: 13px; background: #1a1a1a; color: #fff; border-radius: 4px; }
+      @media (max-width: 700px) { main, main.faces-right { grid-template-columns: 1fr; padding: 32px 24px 0; } #character, main.faces-right #character { order: 0; justify-self: center; width: min(80%, 320px); } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="copy">
+        <h1>Move the cursor around.</h1>
+        <p>The eyes go first and the head follows. Left alone, the character looks about and blinks. On a phone, tap anywhere.</p>
+      </div>
+      <div id="character"></div>
+    </main>
+    <div id="draft" hidden>Draft grid: for looking at, not for publishing</div>
+    <script type="module">
+      import { mountCharacter } from './character.js'
+      // the encoded files and rig.json: ./assets/ beside this page, or ?assets=<folder>
+      const base = new URL(new URLSearchParams(location.search).get('assets') ?? './assets/', location.href).href
+      const rig = await (await fetch(new URL('rig.json', base))).json()
+      // ?faces=left or ?faces=right overrides what build.py read from the still
+      const faces = new URLSearchParams(location.search).get('faces') ?? rig.faces ?? 'left'
+      document.querySelector('main').classList.toggle('faces-right', faces === 'right')
+      document.getElementById('draft').hidden = !rig.draft
+      // Left alone, the character glances at the headline, wherever the layout has put it.
+      const spots = [{ at: 'h1', jitter: [0.07, 0.05], stay: [900, 1700], hops: [1, 2] }]
+      // check.mjs drives this handle; a real page has no need to make it global
+      window.character = mountCharacter(document.getElementById('character'), { base, rig, spots, alt: 'The character' })
+    </script>
+  </body>
+</html>

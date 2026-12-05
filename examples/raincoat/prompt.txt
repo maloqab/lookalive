@@ -1,0 +1,11 @@
+Use your image generation tool to create ONE new image, then reply with only the absolute path of the saved file. Do not write code and do not run any other commands.
+
+A 3D animated character in a Pixar-like render style: a woman in her thirties with short silver hair, round earrings, wearing a mustard-yellow raincoat with its hood down.
+
+The character stands in a three-quarter view with the BODY TURNED TOWARD THE LEFT side of the picture. She holds a plain flat tablet in both hands on the left side of the picture, screen facing her, with no logo.
+
+The HEAD is upright and turned toward the camera in a gentle three-quarter view, so that BOTH EYES are fully visible, open and symmetrical. The character looks directly into the camera with a relaxed, closed-mouth smile. Soft, even, neutral white studio lighting. The background colour does not light or tint the character: hair, skin and clothes keep their own colours. Nothing covers the eyes or eyebrows.
+
+Framing: vertical 2:3 portrait, from mid-thigh up. The whole head is inside the frame, with clear empty space above the hair (about a sixth of the picture height) and on both sides of the head.
+
+Background: one perfectly flat, uniform, saturated blue (#1F4FBF) with no gradient, no shadow, no floor line and no vignette. Nothing in the character is blue. Size 1024x1536.
